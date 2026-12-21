@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sarviaq studio</title>
-<meta name="claude:search" content="A one-page website for Sarviaq, a product studio, showcasing its services. It opens with an animated liquid-glass orb and flowing headline, then a stacked deck of service cards, a demo that turns a messy brief into a clear plan, a scroll-drawn process timeline, FAQ and contact. Feels like a modern SaaS or agency landing page with rich motion.">
+<meta name="claude:search" content="A one-page website for Sarviaq, a product studio, showcasing its services. It opens with an animated liquid-glass orb and flowing headline, then a stacked deck of service cards, a demo that turns a messy brief into a clear plan, a scroll-drawn process timeline, FAQ and contact by email or WhatsApp. Feels like a modern SaaS or agency landing page with rich motion.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -200,6 +200,9 @@ details[open] p{animation:fade .5s ease}
 .cta .in{position:relative;display:grid;justify-items:center;gap:24px}
 .cta h2{font-size:clamp(44px,8vw,108px);letter-spacing:-.045em;max-width:12ch}
 .mail{font:500 18px var(--sans);color:var(--mut);overflow-wrap:anywhere}
+.cta .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btn.wa{background:#25d366;color:#05301a}
+.btn.wa:hover{box-shadow:0 10px 30px -10px rgb(37 211 102/.6)}
 
 footer{border-top:1px solid var(--line);padding-block:32px;font-size:14px;color:var(--mut)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
@@ -301,8 +304,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="wrap in">
     <h2>Have an idea? <em class="s">Let's build it.</em></h2>
     <p class="lede">Tell us what you're thinking. We reply within one business day with next steps.</p>
-    <a class="btn p mag" href="mailto:sarviaqtechnologies@gmail.com">Email us <span class="ar">→</span></a>
-    <p class="mail">sarviaqtechnologies@gmail.com</p>
+    <div class="ctas">
+      <a class="btn p mag" href="mailto:sarviaqtechnologies@gmail.com">Email us <span class="ar">→</span></a>
+      <a class="btn wa mag" href="https://wa.me/918660483994?text=Hi%20Sarviaq%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.4-4.2A8.5 8.5 0 1 1 8 19.2z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8c-1-.5-2-1.5-2.5-2.5l.8-1-1-2z" fill="currentColor" stroke="none"/></svg>Chat on WhatsApp</a>
+    </div>
+    <p class="mail">sarviaqtechnologies@gmail.com · +91 86604 83994</p>
   </div>
 </section>
 
