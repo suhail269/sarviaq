@@ -3,8 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sarviaq studio</title>
-<meta name="claude:search" content="A one-page website for Sarviaq, a product studio, showcasing its services. It opens with an animated liquid-glass orb and flowing headline, then a stacked deck of service cards, a demo that turns a messy brief into a clear plan, a scroll-drawn process timeline, FAQ and contact by email or WhatsApp. Feels like a modern SaaS or agency landing page with rich motion.">
+<title>Sarviaq Technologies | Websites, apps and automation</title>
+<meta name="description" content="Sarviaq Technologies builds websites, mobile apps and WhatsApp automation for clinics, builders, schools, manufacturers and other growing businesses. You pay only when your website is ready.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sarviaq.onrender.com/">
+<meta property="og:site_name" content="Sarviaq Technologies">
+<meta property="og:title" content="Sarviaq Technologies | Websites, apps and automation">
+<meta property="og:description" content="Sarviaq Technologies builds websites, mobile apps and WhatsApp automation for clinics, builders, schools, manufacturers and other growing businesses. You pay only when your website is ready.">
+<meta property="og:image" content="https://sarviaq.onrender.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sarviaq Technologies: websites, apps and automation for growing businesses">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="A one-page website for Sarviaq Technologies, a studio building websites, apps and automation for growing businesses such as clinics, builders, schools and manufacturers, with a pay-when-ready offer. It opens with an animated liquid-glass orb and flowing headline, then a "who we help" grid of industries, a stacked deck of service cards, a demo that turns a messy brief into a clear plan, a scroll-drawn process timeline, FAQ and contact by email or WhatsApp. Feels like a modern SaaS or agency landing page with rich motion.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -170,6 +181,14 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 @media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr);gap:36px;padding-left:76px}.track{left:27px;right:auto;top:0;bottom:0;width:2px;height:auto}.track i{width:100%;height:calc(var(--p,0) * 100%)}.st .dot{position:absolute;left:-76px;top:-8px;margin:0}}
 
 /* why bento */
+.ind{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ind .bx{grid-column:auto;min-height:0;justify-content:flex-start;padding:28px}
+.ind .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;margin-bottom:4px}
+.ind .ic svg{width:24px;height:24px}
+.ind .bx h3{font-size:21px;margin:18px 0 8px}
+.ind-more{margin-top:24px;color:var(--mut);font-size:15px}.ind-more a{color:var(--ink)}
+@media(max-width:1000px){.ind{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ind{grid-template-columns:minmax(0,1fr)}}
 .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:56px}
 .bx{grid-column:span 2;border-radius:28px;padding:32px;background:var(--card);box-shadow:0 0 0 1px var(--line);position:relative;overflow:hidden;min-height:240px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
 .bx::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--a1) 16%,transparent),transparent 70%);opacity:0;transition:opacity .4s}
@@ -216,6 +235,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <nav id="nav">
   <a class="logo" href="#top"><i></i>Sarviaq</a>
   <ul>
+    <li><a href="#industries">Who we help</a></li>
     <li><a href="#services">Services</a></li>
     <li><a href="#approach">Approach</a></li>
     <li><a href="#process">Process</a></li>
@@ -227,13 +247,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <a class="pill" href="#contact"><b>New</b> Booking projects for 2027 →</a>
+      <a class="pill" href="#contact"><b>New</b> Pay only when your website is ready →</a>
       <h1>
         <span class="l"><span class="w">We</span> <span class="w" style="animation-delay:.06s">design</span> <span class="w" style="animation-delay:.12s">and</span> <span class="w" style="animation-delay:.18s">build</span></span>
         <span class="l"><em class="s w" style="animation-delay:.3s">software</em> <em class="s w" style="animation-delay:.36s">that</em> <em class="s w" style="animation-delay:.42s">feels</em></span>
         <span class="l"><em class="s w" style="animation-delay:.54s">effortless.</em></span>
       </h1>
-      <p class="lede fade">Sarviaq is a product studio. We take ideas from a rough sketch to a polished app on the web, iOS and Android, with strategy, design and engineering under one roof.</p>
+      <p class="lede fade">Sarviaq Technologies builds websites, apps and automation for growing businesses, from a clinic's first booking site to a full mobile app. Design and engineering under one roof, and you pay only when it's ready.</p>
       <div class="ctas fade">
         <a class="btn p mag" href="#contact">Start a project <span class="ar">→</span></a>
         <a class="btn g mag" href="#services">See our services</a>
@@ -254,11 +274,21 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="wrap"><p id="say">Most projects don't fail on code. They fail on unclear goals, slow feedback and handoffs that lose the plot. We keep one small team on your product from the first sketch to launch day, so nothing gets <span class="hl">lost in between.</span></p></div>
 </section>
 
+<section class="band" id="industries" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh">
+      <h2>Who we <em class="s">help</em></h2>
+      <p class="lede" style="max-width:44ch">Local businesses whose customers look for them online first. A clear, fast website wins those customers.</p>
+    </div>
+    <div class="ind" id="ind"></div>
+    <p class="ind-more">Run a different kind of business? <a href="#contact">Tell us about it.</a> If your customers search for you online, we can help.</p>
+  </div>
+</section>
+
 <section class="band" id="services" style="padding-top:0">
   <div class="wrap">
     <div class="sh">
       <h2>What we <em class="s">do</em></h2>
-      <p class="note">Sample copy, ready to be replaced with your own services.</p>
     </div>
     <div class="stack" id="stack"></div>
   </div>
@@ -314,7 +344,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="wrap">
     <a class="logo" href="#top"><i></i>Sarviaq</a>
     <nav><a href="#services">Services</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
-    <span>© 2026 Sarviaq</span>
+    <span>© 2026 Sarviaq Technologies</span>
   </div>
 </footer>
 
@@ -351,11 +381,18 @@ const svcs=[
 $('#stack').innerHTML=svcs.map((s,i)=>`<article class="svc" style="--i:${i};--c1:${s.c1};--c2:${s.c2}"><div><div class="n"><i>${i+1}</i>Service</div><h3>${s.t}</h3><p>${s.d}</p><ul>${s.k.map(k=>`<li>${k}</li>`).join('')}</ul></div><div class="art">${s.a}</div></article>`).join('');
 
 const steps=[
- ['Discover','We dig into your goals, users and constraints, and agree on what success looks like.','Week 1'],
- ['Design','Clickable prototypes you can test with real people before we build anything.','Weeks 2–4'],
- ['Build','Short sprints with a working demo every week, so you always see progress.','Weeks 4–12'],
+ ['Discover','We dig into your goals, users and constraints, and agree on what success looks like.','Days 1–2'],
+ ['Design','Clickable prototypes you can test with real people before we build anything.','Week 1'],
+ ['Build','Short sprints with a working demo every week, so you always see progress.','Week 2 onwards'],
  ['Launch & grow','We ship, measure and keep improving with you after go-live.','Ongoing']];
 $('#steps').insertAdjacentHTML('beforeend',steps.map((s,i)=>`<div class="st"><div class="dot">${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p><small>${s[2]}</small></div>`).join(''));
+
+const inds=[
+ {h:'Clinics and hospitals',c:'var(--a1)',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v12M6 12h12"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>',p:'Get found on Google, show doctor profiles and timings, and take appointments online with WhatsApp reminders.'},
+ {h:'Builders and developers',c:'#f59e0b',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>',p:'A page for every project with photos, floor plans and an enquiry form that sends leads straight to your phone.'},
+ {h:'Schools and preschools',c:'var(--a3)',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>',p:'Admission enquiries, a gallery of school life, and automatic WhatsApp follow-ups so no parent is missed.'},
+ {h:'Manufacturers',c:'var(--a2)',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4v-4l6 4V5h6v16z"/><path d="M7 17h2M13 17h2"/></svg>',p:'A modern product catalogue that works on phones and helps you win dealers and B2B orders.'}];
+$('#ind').innerHTML=inds.map(b=>`<div class="bx"><div class="ic" style="background:${b.c}">${b.i}</div><h3>${b.h}</h3><p>${b.p}</p></div>`).join('');
 
 const bento=[
  {w:1,big:'1 team',h:'Start to finish',p:'The same people who plan your product design it and build it. No handoffs between agencies.'},
@@ -366,9 +403,10 @@ const bento=[
 $('#bento').innerHTML=bento.map(b=>`<div class="bx${b.w?' w':''}${b.d?' d':''}">${b.big?`<div class="big">${b.big}</div>`:''}<h3>${b.h}</h3><p>${b.p}</p></div>`).join('');
 
 const faqs=[
- ['How much does a project cost?','It depends on scope. After a short discovery call we send a fixed proposal with a clear price and timeline, so there are no surprises.'],
- ['How long until we launch?','A focused first version usually takes 8 to 12 weeks. We will give you a realistic estimate once we understand what you need.'],
- ['Do you work with existing products?','Yes. We regularly join teams mid-flight to redesign, rebuild, or add new features to apps that are already live.'],
+ ['Do I have to pay upfront?','No. We build your website first and you review it. You pay the agreed price only when it is ready and you are happy with it.'],
+ ['How much does it cost?','It depends on what you need. We agree on a fixed price that fits your budget before we start, so there are no surprises later.'],
+ ['How long until we launch?','A business website usually takes 1 to 2 weeks. Larger web or mobile apps take 8 to 12 weeks. We will give you a realistic estimate once we understand what you need.'],
+ ['Can you fix the website I already have?','Yes. We can redesign or rebuild a website you already have, or add booking, payments and WhatsApp messages to it.'],
  ['What happens after launch?','We offer ongoing support and improvement plans, or a clean handover to your own team with full documentation.']];
 $('#qs').innerHTML=faqs.map((f,i)=>`<details${i?'':' open'}><summary>${f[0]}<i></i></summary><p>${f[1]}</p></details>`).join('');
 
