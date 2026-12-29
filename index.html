@@ -196,6 +196,11 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 .logos .f3{font:400 22px var(--serif);text-transform:uppercase;letter-spacing:.22em}
 .logos .f4{font:italic 700 24px var(--disp);text-transform:uppercase;letter-spacing:-.02em}
 .logos .f5{font:600 18px var(--sans);text-transform:uppercase;letter-spacing:.28em}
+.said{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 40px;margin-top:40px}
+.said q{font:italic 400 clamp(30px,4vw,48px)/1.1 var(--serif);letter-spacing:-.01em;quotes:none}
+.said q::before{content:"\201C";background:linear-gradient(120deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent;margin-right:.08em}
+.said q::after{content:"\201D";background:linear-gradient(120deg,var(--a2),var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent;margin-left:.04em}
+.said-n{text-align:center;margin-top:14px}
 .revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:16px}
 .revs:empty{display:none}
 .rv{margin:0;border-radius:28px;padding:32px;background:var(--card);box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;gap:24px}
@@ -339,6 +344,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="wrap">
     <h2>Trusted by <em class="s">growing businesses</em></h2>
     <div class="logos" id="logos" aria-label="Our clients"></div>
+    <div class="said" id="said"></div>
+    <p class="note said-n">What our clients told us after launch.</p>
     <div class="revs" id="revs"></div>
   </div>
 </section>
@@ -429,7 +436,10 @@ $('#logos').innerHTML=clients.map(c=>`<span class="${c[1]}">${c[0].replace('&','
 /* Add a review only after the client has approved the exact wording.
    Format: {q:'Their words', n:'Person name', r:'Role', c:'Company'} */
 const reviews=[];
+/* Short feedback clients actually sent us, word for word. */
+const said=['Superb work.','We are satisfied, Alhamdulillah.'];
 const esc=t=>t.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+$('#said').innerHTML=said.map(t=>`<q>${esc(t)}</q>`).join('');
 $('#revs').innerHTML=reviews.map(v=>`<figure class="rv"><q>${esc(v.q)}</q><footer><i>${esc(v.n[0])}</i><div><b>${esc(v.n)}</b><small>${esc(v.r)}, ${esc(v.c)}</small></div></footer></figure>`).join('');
 
 const faqs=[
