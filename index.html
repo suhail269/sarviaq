@@ -201,10 +201,15 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 .said q::before{content:"\201C";background:linear-gradient(120deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent;margin-right:.08em}
 .said q::after{content:"\201D";background:linear-gradient(120deg,var(--a2),var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent;margin-left:.04em}
 .said-n{text-align:center;margin-top:14px}
-.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:16px}
+.revs{margin-top:40px;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;padding-block:4px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .revs:empty{display:none}
-.rv{margin:0;border-radius:28px;padding:32px;background:var(--card);box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;gap:24px}
-.rv q{font:400 23px/1.35 var(--serif);quotes:"\201C" "\201D"}
+.revs .rt{display:flex;width:max-content;animation:mq 70s linear infinite}
+.revs:hover .rt{animation-play-state:paused}
+.revs .rv{flex:none;width:400px;margin-right:16px}
+@media(max-width:600px){.revs .rv{width:300px}.revs .rt{animation-duration:55s}}
+@media(prefers-reduced-motion:reduce){.revs{overflow-x:auto}}
+.rv{margin:0;border-radius:28px;padding:30px;background:var(--card);box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;gap:24px}
+.rv q{font:400 22px/1.38 var(--serif);quotes:"\201C" "\201D"}
 .rv footer{all:unset;display:flex;align-items:center;gap:12px;margin-top:auto;font-size:14px}
 .rv footer i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 16px var(--disp);font-style:normal;color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2))}
 .rv footer b{display:block;font-weight:600}.rv footer small{color:var(--mut);font-size:13px}
@@ -434,13 +439,19 @@ $('#bento').innerHTML=bento.map(b=>`<div class="bx${b.w?' w':''}${b.d?' d':''}">
 const clients=[['Tekrio','f1'],['Afra Dates & Nuts','f2'],['Evyra Salon','f3'],['Step Rep','f4'],['Nisar Perfumes','f5']];
 $('#logos').innerHTML=clients.map(c=>`<span class="${c[1]}">${c[0].replace('&','&amp;')}</span>`).join('');
 /* Add a review only after the client has approved the exact wording.
-   Format: {q:'Their words', n:'Person name', r:'Role', c:'Company'} */
+   Format: {q:'Their words', c:'Company', n:'Person name (optional)', r:'Role (optional)'} */
 const reviews=[];
 /* Short feedback clients actually sent us, word for word. */
 const said=['Superb work.','We are satisfied, Alhamdulillah.'];
 const esc=t=>t.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 $('#said').innerHTML=said.map(t=>`<q>${esc(t)}</q>`).join('');
-$('#revs').innerHTML=reviews.map(v=>`<figure class="rv"><q>${esc(v.q)}</q><footer><i>${esc(v.n[0])}</i><div><b>${esc(v.n)}</b><small>${esc(v.r)}, ${esc(v.c)}</small></div></footer></figure>`).join('');
+/* Reviews scroll in a strip; the cards are rendered twice so the loop is seamless. */
+const card=v=>`<figure class="rv"><q>${esc(v.q)}</q><footer><i>${esc(v.c[0])}</i><div><b>${esc(v.c)}</b><small>${esc([v.n,v.r].filter(Boolean).join(', '))}</small></div></footer></figure>`;
+if(reviews.length){
+  const set=reviews.map(card).join('');
+  $('#revs').innerHTML=`<div class="rt">${set}<div style="display:contents" aria-hidden="true">${set}</div></div>`;
+  $('#said').style.display='none';$('.said-n').style.display='none';
+}
 
 const faqs=[
  ['Do I have to pay upfront?','No. We build your website first and you review it. You pay the agreed price only when it is ready and you are happy with it.'],
